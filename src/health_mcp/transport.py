@@ -39,7 +39,8 @@ def run_server(app: FastMCP, server_name: str = "health-mcp"):
         http_app = app.http_app()
         http_app.add_middleware(
             CORSMiddleware,
-            allow_origins=["*"],
+            allow_origins=["tauri://localhost", "https://tauri.localhost"],
+            allow_origin_regex=r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?$",
             allow_credentials=True,
             allow_methods=["*"],
             allow_headers=["*"],
