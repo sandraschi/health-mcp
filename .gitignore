@@ -9,3 +9,7 @@ build/
 .pytest_cache/
 *.mcpb
 .env
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
